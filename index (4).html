@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Review us on Google</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <main class="card" id="card">
+
+    <!-- Google logo (built with CSS-styled spans, no external image needed) -->
+    <div class="google-logo" aria-label="Google">
+      <span class="g-blue">G</span><span class="g-red">o</span><span class="g-yellow">o</span><span class="g-blue">g</span><span class="g-green">l</span><span class="g-red">e</span>
+    </div>
+
+    <!-- STEP 1: Rating -->
+    <section class="step" id="step-rating">
+      <h1 class="heading">How was your experience?</h1>
+      <p class="subheading">Tap a star to rate us</p>
+
+      <div class="stars" id="stars" role="radiogroup" aria-label="Star rating">
+        <button class="star" data-value="1" role="radio" aria-checked="false" aria-label="1 star">★</button>
+        <button class="star" data-value="2" role="radio" aria-checked="false" aria-label="2 stars">★</button>
+        <button class="star" data-value="3" role="radio" aria-checked="false" aria-label="3 stars">★</button>
+        <button class="star" data-value="4" role="radio" aria-checked="false" aria-label="4 stars">★</button>
+        <button class="star" data-value="5" role="radio" aria-checked="false" aria-label="5 stars">★</button>
+      </div>
+
+      <button class="btn btn-primary" id="generateBtn" disabled>
+        Generate Review
+      </button>
+    </section>
+
+    <!-- STEP 2: Loading -->
+    <section class="step hidden" id="step-loading">
+      <div class="spinner" aria-hidden="true"></div>
+      <p class="loading-text">Generating your review...</p>
+    </section>
+
+    <!-- STEP 3: Review result -->
+    <section class="step hidden" id="step-review">
+      <h2 class="heading heading-sm">Your review is ready</h2>
+      <p class="subheading">Feel free to edit it before posting</p>
+
+      <textarea id="reviewBox" class="review-box" rows="6"></textarea>
+
+      <button class="btn btn-primary" id="continueBtn">
+        Continue to Google
+      </button>
+
+      <button class="btn btn-text" id="startOverBtn">
+        Start over
+      </button>
+    </section>
+
+  </main>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    Review copied! Paste it into Google.
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
